@@ -66,6 +66,8 @@ const Column = ({ id, title, tasks, expandedTaskId, setExpandedTaskId }) => {
                             id={task.id}
                             content={task.content}
                             details={task.details}
+                            responsible={task.responsible}
+                            dueDate={task.dueDate}
                             isExpanded={expandedTaskId === task.id}
                             onToggle={(id) => setExpandedTaskId(expandedTaskId === id ? null : id)}
                         />
@@ -134,7 +136,8 @@ export default function Kanban() {
         <AuthenticatedLayout user={auth.user}>
             <div style={{ backgroundColor: '#0a0a0b', minHeight: '93vh' }}>
                 <div className="container py-5">
-                    <h1 className="text-white mb-5 fw-bold">Speed Kanban ⚡</h1>
+                    <h1 className="text-white mb-2 fw-bold">Speed Kanban ⚡</h1>
+                    <p className='lead text-white mb-5'>Perfect for managing your business</p>
 
                     <DndContext
                         sensors={sensors}
